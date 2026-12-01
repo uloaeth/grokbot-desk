@@ -15,6 +15,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{min-height:100%}
+html{background:#050305}
 body{background:radial-gradient(ellipse 120% 70% at 50% 0%,#3d0d16 0%,#1a070c 45%,var(--bg0) 100%) fixed;color:var(--txt);font-family:var(--sans);padding:18px;}
 .wrap{max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;backdrop-filter:blur(6px);box-shadow:0 0 0 1px rgba(255,80,110,.03),0 10px 30px rgba(0,0,0,.35)}
@@ -99,6 +100,22 @@ svg.links{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-eve
 .ev .t1{font-size:13px}.ev .t2{font-family:var(--mono);font-size:10.5px;color:var(--mut);margin-top:2px}
 .ev .v{font-family:var(--mono);font-size:12px;text-align:right}
 
+
+/* live log + wallets */
+.live{display:grid;grid-template-columns:1.1fr 1fr;gap:14px}
+.term{background:#07060a;border:1px solid var(--line);border-radius:12px;margin-top:10px;max-height:380px;overflow:auto;font-family:var(--mono);font-size:11.5px}
+.ln{display:grid;grid-template-columns:44px 58px 1fr auto;gap:8px;align-items:center;padding:6px 10px;border-bottom:1px solid rgba(255,255,255,.035);animation:fadein .5s}
+.ln .sub2{grid-column:3/5;color:var(--mut);font-size:10.5px;margin-top:-4px}
+.tag{font-size:9.5px;font-weight:700;letter-spacing:.06em;padding:2px 0;border-radius:4px;text-align:center;color:#fff}
+.tag.BUY{background:#2563eb}.tag.SELL,.tag.TP{background:#15803d}.tag.STOP{background:#dc2626}.tag.BLOCK,.tag.SKIP{background:#52525b}.tag.INFO{background:#7c3aed}
+.wsum{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.wsum div{border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.wsum span{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--mut);text-transform:uppercase}
+.wsum b{font-family:var(--mono);font-size:18px}
+.wl{display:grid;grid-template-columns:40px 92px 62px 1fr auto;gap:8px;align-items:center;padding:6px 4px;border-bottom:1px solid rgba(255,255,255,.04);font-family:var(--mono);font-size:11px;animation:fadein .5s}
+.lab{font-size:9.5px;padding:1px 6px;border-radius:999px;border:1px solid var(--line);color:var(--mut);text-align:center}
+.lab.smart{color:var(--green);border-color:rgba(61,220,151,.4)}.lab.whale{color:var(--cyan);border-color:rgba(76,201,240,.4)}.lab.kol{color:var(--amber);border-color:rgba(255,179,71,.4)}.lab.insider{color:var(--red);border-color:rgba(255,77,109,.4)}.lab.fund{color:var(--purple);border-color:rgba(167,139,250,.4)}
+
 /* setup */
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;place-items:center;z-index:20;padding:16px}
 .overlay.on{display:grid}
@@ -124,6 +141,10 @@ svg.links{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-eve
   svg.links{display:none}
   .coins{grid-template-columns:repeat(2,1fr)}
   .bottom{grid-template-columns:1fr}
+  .live{grid-template-columns:1fr}
+  .wsum{grid-template-columns:repeat(2,1fr)}
+  .wl{grid-template-columns:38px 1fr auto;}
+  .wl .wa,.wl .lab{display:none}
   h1{font-size:22px}.bal .big{font-size:30px}
   .agent .ms{max-width:120px}
 }
@@ -159,7 +180,7 @@ svg.links{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-eve
   </section>
 
   <section class="card">
-    <div class="row sp"><span class="lbl" id="coinlbl">Coin charts · 0 meme coins · 15m</span><span class="mono" style="font-size:11px"><span class="dot"></span> scanning</span></div>
+    <div class="row sp"><span class="lbl" id="coinlbl">Coin charts · 0 meme coins · 1m</span><span class="mono" style="font-size:11px"><span class="dot"></span> scanning</span></div>
     <div class="coins" id="coins"></div>
   </section>
 
@@ -172,6 +193,13 @@ svg.links{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-eve
       <div class="stats" id="stats"></div>
     </section>
     <section class="card"><div class="row sp"><span class="lbl">Live feed</span><span class="mono mut" style="font-size:11px" id="feedsum">0 bought · 0 closed · 0 blocked</span></div><div class="feed" id="feed"></div></section>
+  </div>
+
+  <div class="live">
+    <section class="card"><div class="row sp"><span class="lbl">$ tail -f motor.log</span><span class="mono mut" style="font-size:11px" id="logcount">0 líneas</span></div><div class="term" id="log"></div></section>
+    <section class="card"><div class="row sp"><span class="lbl">Smart wallets · tokens vigilados</span><span class="mono mut" style="font-size:11px" id="wtracked">0 wallets</span></div>
+      <div class="wsum"><div><span>Comprando</span><b class="g" id="wbuy">0</b></div><div><span>Vendiendo</span><b class="r" id="wsell">0</b></div><div><span>Flujo neto</span><b id="wnet">$0</b></div><div><span>Seguidas</span><b class="c" id="wtr">0</b></div></div>
+      <div class="feed" id="wmoves"></div></section>
   </div>
 </div>
 
@@ -259,7 +287,7 @@ window.addEventListener("resize",()=>requestAnimationFrame(drawLinks));
 /* ---------- velas ---------- */
 function candles(svgEl, data, markers){
   svgEl.setAttribute("viewBox","0 0 200 96"); svgEl.setAttribute("preserveAspectRatio","none");
-  const cs=(Array.isArray(data)?data:[]).filter(c=>Array.isArray(c)&&c.length>=5&&c.slice(1,5).every(v=>num(v)!=null)).slice(-40);
+  const cs=(Array.isArray(data)?data:[]).filter(c=>Array.isArray(c)&&c.length>=5&&c.slice(1,5).every(v=>num(v)!=null)).slice(-60);
   if(cs.length<2) return false;
   let lo=Infinity,hi=-Infinity; cs.forEach(c=>{lo=Math.min(lo,c[3]);hi=Math.max(hi,c[2]);});
   if(hi===lo) hi=lo*1.01+1e-12;
@@ -315,7 +343,8 @@ function render(d){
   // monedas
   const coins=(Array.isArray(d.coins)?d.coins:[]).slice(0,5);
   $("ncoins").textContent=coins.length+" meme coins";
-  $("coinlbl").textContent="Coin charts · "+coins.length+" meme coins · 15m";
+  const tf=(typeof d.candle_tf==="string"&&/^[0-9]{1,2}[smh]$/.test(d.candle_tf))?d.candle_tf:"1m";
+  $("coinlbl").textContent="Coin charts · "+coins.length+" meme coins · "+tf;
   const cbox=$("coins"); cbox.replaceChildren();
   coins.forEach(c=>{
     const card=el("div","coin"+(c.state==="position"?" position":""));
@@ -396,6 +425,38 @@ function render(d){
     const pv=num(e.pnl_usd); const v=el("div","v "+(pv==null?"mut":pv>=0?"g":"r"), pv==null?(num(e.amount_usd)!=null?usd(e.amount_usd):ty==="blocked"?"skipped":""):usd(pv,true));
     row.append(b,mid,v); fb.appendChild(row);
   });
+
+  // log en directo
+  const lg=(Array.isArray(d.log)?d.log:[]).slice(0,60); const lb=$("log"); lb.replaceChildren();
+  $("logcount").textContent=lg.length+" líneas";
+  if(!lg.length) lb.append(el("div","empty","el motor aún no ha escrito decisiones"));
+  const ACT=["BUY","SELL","TP","STOP","BLOCK","SKIP","INFO"];
+  lg.forEach(x=>{
+    const a=ACT.includes(String(x.action).toUpperCase())?String(x.action).toUpperCase():"INFO";
+    const row=el("div","ln"); row.append(el("span","mut",hm(x.t)), el("span","tag "+a,a), el("b","",x.symbol||""));
+    const pv=num(x.pnl_usd), sz=num(x.size_usd);
+    row.append(el("span",pv!=null?(pv>=0?"g":"r"):"c", pv!=null?usd(pv,true):sz!=null?"size "+usd(sz):""));
+    if(x.detail) row.append(el("div","sub2","↳ "+x.detail));
+    lb.appendChild(row);
+  });
+  // smart wallets
+  const W=d.wallets||{}, sm=W.summary||{};
+  $("wbuy").textContent=num(sm.buying)??0; $("wsell").textContent=num(sm.selling)??0;
+  const nf=num(sm.net_flow_usd);
+  $("wnet").textContent = nf==null ? "—" : Math.abs(nf)>=1000 ? (nf>=0?"+":"−")+"$"+(Math.abs(nf)/1000).toFixed(1)+"K" : usd(nf,true);
+  $("wnet").className=(nf||0)>=0?"g":"r";
+  $("wtr").textContent=num(sm.tracked)??0; $("wtracked").textContent=(num(sm.tracked)??0)+" wallets";
+  const wm=(Array.isArray(W.moves)?W.moves:[]).slice(0,30); const wb=$("wmoves"); wb.replaceChildren();
+  if(!wm.length) wb.append(el("div","empty","sin movimientos de smart wallets todavía"));
+  const LABS=["smart","whale","kol","insider","fund"];
+  wm.forEach(m=>{
+    const row=el("div","wl"); const lab=String(m.label||"").toLowerCase();
+    const act=String(m.action||""); const sell=/sold|cex|took/.test(act);
+    row.append(el("span","mut",hm(m.t)), el("span","mut wa",m.wallet||"?"), el("span","lab "+(LABS.includes(lab)?lab:""),lab||"?"));
+    const mid=el("span"); const ac=el("span",sell?"r":"g",act.replace("_"," ")+" "); mid.append(ac, el("b","",m.symbol||"")); row.append(mid);
+    const u=num(m.usd); row.append(el("span","",u==null?"":"$"+(u>=1000?(u/1000).toFixed(1)+"K":u.toFixed(0))));
+    wb.appendChild(row);
+  });
 }
 
 /* ---------- datos ---------- */
@@ -451,7 +512,9 @@ function demoData(){
                {symbol:"$NORI",status:"OPEN",entry_usd:20,now_usd:18.4,pnl_usd:-1.6,pnl_pct:-8,opened_at:iso(now-3*3600000),sl_pct:40,tp_pct:[100,200,400],checks:{lp:true,dev:true,holders:true,contract:true}}],
     equity:eq,
     stats:{take_profits:5,stops:2,streak:"2 ganadas",best_trade:"$TOFU +100%",max_dd_pct:1.4,expectancy_r:0.38},
-    feed:[{t:iso(now-6*60000),type:"sold",symbol:"$TOFU",detail:"TP1 +100% · vende 50%",pnl_usd:10},{t:iso(now-40*60000),type:"blocked",symbol:"$DUMP",detail:"dev holds 32%"},{t:iso(now-80*60000),type:"blocked",symbol:"$FAKE",detail:"wash trading"},{t:iso(now-3*3600000),type:"bought",symbol:"$NORI",detail:"checks 4/4 · SL −40%",amount_usd:20},{t:iso(now-5*3600000),type:"sold",symbol:"$YUZU",detail:"time exit 24h",pnl_usd:2.06}]
+    feed:[{t:iso(now-6*60000),type:"sold",symbol:"$TOFU",detail:"TP1 +100% · vende 50%",pnl_usd:10},{t:iso(now-40*60000),type:"blocked",symbol:"$DUMP",detail:"dev holds 32%"},{t:iso(now-80*60000),type:"blocked",symbol:"$FAKE",detail:"wash trading"},{t:iso(now-3*3600000),type:"bought",symbol:"$NORI",detail:"checks 4/4 · SL −40%",amount_usd:20},{t:iso(now-5*3600000),type:"sold",symbol:"$YUZU",detail:"time exit 24h",pnl_usd:2.06}],
+    log:[{t:iso(now-1*60000),action:"BUY",symbol:"$NORI",detail:"3 smart wallets en 2m · VWAP recuperado tras −35%",size_usd:20},{t:iso(now-3*60000),action:"BLOCK",symbol:"$DUMP",detail:"dev vendió 30% en 2m"},{t:iso(now-6*60000),action:"TP",symbol:"$TOFU",detail:"TP1 +100% · runner con trailing 25%",pnl_usd:10},{t:iso(now-9*60000),action:"SKIP",symbol:"$SLOP",detail:"sin CA de consenso (34 mints)"},{t:iso(now-14*60000),action:"STOP",symbol:"$YUZU",detail:"stop −35%",pnl_usd:-7}],
+    wallets:{summary:{buying:7,selling:2,net_flow_usd:58200,tracked:41},moves:[{t:iso(now-2*60000),wallet:"7xKp…3f2a",label:"smart",action:"bought",symbol:"$NORI",usd:4200},{t:iso(now-4*60000),wallet:"9aQe…b81c",label:"whale",action:"added",symbol:"$TOFU",usd:18500},{t:iso(now-8*60000),wallet:"Fh2m…77d0",label:"kol",action:"sold",symbol:"$YUZU",usd:3100},{t:iso(now-12*60000),wallet:"3pLz…c4e9",label:"insider",action:"to_cex",symbol:"$DUMP",usd:9800}]}
   };
 }
 
