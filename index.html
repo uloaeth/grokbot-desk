@@ -302,6 +302,7 @@ function render(d){
     const a=ag[id], e=agentEls[id];
     e.box.className="agent"+(a&&["active","blocked","error"].includes(a.status)?" "+a.status:"");
     e.ms.textContent = a&&a.msg ? a.msg : "—";
+    e.box.title = a&&a.msg ? a.msg : "";
     if(a && a.status!=="error") online++;
   }
   $("online").textContent=online+"/10 online"; $("adot").className="dot"+(online<10?" warn":"");
@@ -329,7 +330,7 @@ function render(d){
   const ps=(Array.isArray(d.positions)?d.positions:[]);
   $("poscount").textContent=ps.length+"/3";
   const pbox=$("positions"); pbox.replaceChildren();
-  if(!ps.length) pbox.append(el("div","empty","sin posiciones abiertas")).style&&0;
+  if(!ps.length) pbox.append(el("div","empty","sin posiciones abiertas"));
   ps.forEach(p=>{
     const b=el("div","pos");
     const t=el("div","row sp"); t.append(el("b","mono",p.symbol||"?")); const st=(p.status||"OPEN").toUpperCase().replace(" ","_"); t.append(el("span","status "+st,st.replace("_"," "))); b.append(t);
