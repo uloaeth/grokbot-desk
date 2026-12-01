@@ -290,10 +290,12 @@ function render(d){
   $("ntrades").textContent = (num(d.trades)||0)+" trades";
   $("wl").textContent = (num(d.wins)||0)+"W/"+(num(d.losses)||0)+"L";
   const cyc=d.cycle||{};
-  $("lastrun").textContent = "último ciclo "+hm(cyc.last_run)+" ("+ago(cyc.last_run)+")";
-  const stale = (Date.now()-new Date(cyc.last_run))/60000 > 75;
-  $("hdot").className = "dot"+(cyc.ok===false?" err":stale?" warn":"");
-  showBanner(cyc.ok===false? "El último ciclo falló: "+(cyc.error||"sin detalle") : stale? "Sin ciclos desde hace "+ago(cyc.last_run)+". Revisa el bot." : "");
+  const beat = d.motor_latido || d.updated_at || cyc.last_run;
+  const motorDown = d.motor==="caído";
+  $("lastrun").textContent = "motor "+(motorDown?"CAÍDO":"vivo")+" · latido "+hm(beat)+" ("+ago(beat)+") · revisión IA "+hm(cyc.last_run);
+  const stale = (Date.now()-new Date(beat))/60000 > 10;
+  $("hdot").className = "dot"+((cyc.ok===false||motorDown)?" err":stale?" warn":"");
+  showBanner(motorDown? "El motor está caído. El vigilante debería reiniciarlo." : cyc.ok===false? "La última revisión falló: "+(cyc.error||"sin detalle") : stale? "Sin datos nuevos desde hace "+ago(beat)+". Puede que el bot no esté publicando estado.json." : "");
 
   // agentes
   const ag={}; (Array.isArray(d.agents)?d.agents:[]).forEach(a=>{ if(a&&a.id) ag[a.id]=a; });
