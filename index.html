@@ -217,7 +217,7 @@ logo($("logoA")); logo($("logoB"));
 const AGENTS = [
   {id:"new_pairs",name:"NEW PAIRS",ic:"+",col:"var(--amber)",side:"L"},
   {id:"volume_spike",name:"VOLUME SPIKE",ic:"▮",col:"var(--pink)",side:"L"},
-  {id:"whale_tracker",name:"WHALE TRACKER",ic:"◉",col:"var(--cyan)",side:"L"},
+  {id:"x_radar",alt:"whale_tracker",name:"X RADAR",ic:"𝕏",col:"var(--cyan)",side:"L"},
   {id:"holder_check",name:"HOLDER CHECK",ic:"☷",col:"var(--purple)",side:"L"},
   {id:"entry_timer",name:"ENTRY TIMER",ic:"◷",col:"var(--amber)",side:"L"},
   {id:"rug_shield",name:"RUG SHIELD",ic:"⛉",col:"var(--red)",side:"R"},
@@ -297,6 +297,7 @@ function render(d){
 
   // agentes
   const ag={}; (Array.isArray(d.agents)?d.agents:[]).forEach(a=>{ if(a&&a.id) ag[a.id]=a; });
+  AGENTS.forEach(a=>{ if(a.alt && !ag[a.id] && ag[a.alt]) ag[a.id]=ag[a.alt]; });
   let online=0;
   for(const id in agentEls){
     const a=ag[id], e=agentEls[id];
@@ -434,7 +435,7 @@ function demoData(){
   return { updated_at:iso(now), mode:"PAPER", balance:b, start_balance:1000, pnl_today:+(b-1000).toFixed(2), trades:7, wins:5, losses:2,
     cycle:{last_run:iso(now-6*60000), ok:true, scanned:53, light_pass:10, analyzed:5},
     grok:{msg:"sold $TOFU +31%"},
-    agents:[{id:"new_pairs",status:"ok",msg:"53 escaneados · 10 pasan"},{id:"volume_spike",status:"blocked",msg:"wash trading $FAKE"},{id:"whale_tracker",status:"ok",msg:"2 ballenas en $TOFU"},{id:"holder_check",status:"ok",msg:"$NORI conc. real 18%"},{id:"entry_timer",status:"ok",msg:"esperando ruptura $NORI"},{id:"rug_shield",status:"blocked",msg:"BLOCK $DUMP · dev 32%"},{id:"sizer",status:"ok",msg:"2% of balance · $20"},{id:"executor",status:"active",msg:"fill $TOFU · coste 3.1%"},{id:"take_profit",status:"active",msg:"TP1 hit $TOFU +100%"},{id:"stop_guard",status:"ok",msg:"vigilando 2 stops"}],
+    agents:[{id:"new_pairs",status:"ok",msg:"53 escaneados · 10 pasan"},{id:"volume_spike",status:"blocked",msg:"wash trading $FAKE"},{id:"x_radar",status:"active",msg:"tema caliente: mapache viral · 8/10"},{id:"holder_check",status:"ok",msg:"$NORI conc. real 18%"},{id:"entry_timer",status:"ok",msg:"esperando ruptura $NORI"},{id:"rug_shield",status:"blocked",msg:"BLOCK $DUMP · dev 32%"},{id:"sizer",status:"ok",msg:"2% of balance · $20"},{id:"executor",status:"active",msg:"fill $TOFU · coste 3.1%"},{id:"take_profit",status:"active",msg:"TP1 hit $TOFU +100%"},{id:"stop_guard",status:"ok",msg:"vigilando 2 stops"}],
     coins:[{symbol:"$TOFU",state:"position",price:0.0006741,change_pct:31,trades:2,pnl:6.2,candles:mk(40,0.0004,.012),markers:[{t:iso(now-30*900000),side:"buy"},{t:iso(now-6*900000),side:"sell"}]},
            {symbol:"$NORI",state:"position",price:0.00001106,change_pct:-8,trades:1,pnl:-1.6,candles:mk(40,0.000012,-.002),markers:[{t:iso(now-12*900000),side:"buy"}]},
            {symbol:"$YUZU",state:"closed",price:0.0005817,change_pct:-2,trades:1,pnl:2.06,candles:mk(40,0.0005,.004)},
